@@ -35,7 +35,7 @@ try:
 except OSError:
     pass
 
-st.set_page_config(page_title="DyeScan", page_icon="🔬", layout="wide")
+st.set_page_config(page_title="DyeScan", page_icon="🔬", layout="wide", initial_sidebar_state="expanded")
 
 # ---------------------------------------------------------------------------
 # Design tokens
@@ -155,6 +155,10 @@ button[data-baseweb="tab"] { font-weight:600; }
 .chip { display:inline-flex; align-items:center; gap:.4rem; background:#F4F6F9; border:1px solid var(--hair); border-radius:999px; padding:2px 9px 2px 7px; margin:0 6px 4px 0; font-size:.8rem; white-space:nowrap; }
 .chip i { width:10px; height:10px; border-radius:50%; display:inline-block; box-shadow: inset 0 0 0 1px rgba(14,23,38,.2); }
 
+/* The filter panel can never be hidden by accident: remove the collapse button and always show the open button */
+[data-testid="stSidebarCollapseButton"], [data-testid="stSidebarHeader"] button { display:none !important; }
+[data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"] { display:flex !important; visibility:visible !important; opacity:1 !important; }
+[data-testid="stSidebar"] { min-width: 18rem; }
 /* Keep the page readable even if Streamlit starts in its dark theme */
 [data-testid="stHeader"] { background: transparent !important; }
 [data-testid="stSidebar"] h2, [data-testid="stSidebar"] label, [data-testid="stSidebar"] label p,
